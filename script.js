@@ -243,7 +243,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (isScrolling) return;
 
         const delta = e.deltaY;
-        const threshold = 30;
+        const threshold = 15; // 降低阈值，更灵敏
 
         // 向下滚动
         if (delta > threshold && currentPage < totalPages) {
@@ -257,11 +257,11 @@ document.addEventListener('DOMContentLoaded', function() {
             // 触发目标页面动画
             setTimeout(() => {
                 activatePageAnimations(currentPage);
-            }, 300);
+            }, 200); // 减少延迟
 
             setTimeout(() => {
                 isScrolling = false;
-            }, 800);
+            }, 600); // 缩短冷却时间
         }
         // 向上滚动
         else if (delta < -threshold && currentPage > 1) {
@@ -274,7 +274,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             setTimeout(() => {
                 isScrolling = false;
-            }, 800);
+            }, 600); // 缩短冷却时间
         }
     }, { passive: false });
 
