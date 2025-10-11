@@ -592,7 +592,7 @@ html {
 /* 时间轴圆点 */
 .timeline-dot {
     position: absolute;
-    left: -27px;
+    left: -25.5px;
     top: 8px;
     width: 10px;
     height: 10px;
@@ -648,20 +648,21 @@ html {
 
 .timeline-period {
     display: inline-block;
-    font-size: 0.65rem;
+    font-size: 0.9rem;
     color: var(--accent-gold);
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    margin-bottom: 6px;
-    font-weight: 500;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-family: 'Microsoft YaHei', sans-serif;
 }
 
 .timeline-title {
-    font-family: 'Playfair Display', 'Noto Serif SC', serif;
-    font-size: 1.05rem;
+    font-family: 'Microsoft YaHei', 'Noto Serif SC', serif;
+    font-size: 1rem;
     font-weight: 500;
     color: var(--text-primary);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     letter-spacing: 0.02em;
     transition: color 0.3s ease;
 }
@@ -672,14 +673,14 @@ html {
 
 .timeline-date {
     display: block;
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     color: var(--text-secondary);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     font-weight: 300;
 }
 
 .timeline-desc {
-    font-size: 0.85rem;
+    font-size: 0.95rem;
     color: var(--text-secondary);
     line-height: 1.6;
     font-weight: 300;
