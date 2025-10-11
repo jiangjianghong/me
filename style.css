@@ -92,9 +92,17 @@ html {
     text-align: left;
     z-index: 1;
     padding: 2rem;
-    max-width: 1200px;
+    max-width: 1400px;
     width: 100%;
-    margin-left: 10%;
+    margin-left: 5%;
+}
+
+.content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 4rem;
 }
 
 .welcome-text {
@@ -103,6 +111,8 @@ html {
     font-weight: 400;
     line-height: 1.4;
     letter-spacing: 0.02em;
+    flex: 1;
+    max-width: 600px;
 }
 
 .welcome-text .line {
@@ -202,6 +212,244 @@ html {
     50% {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+/* =============== 动态装饰图案 =============== */
+.decorative-pattern {
+    flex: 1;
+    max-width: 500px;
+    height: 400px;
+    position: relative;
+    opacity: 0;
+    animation: patternFadeIn 2s ease 1s forwards;
+}
+
+@keyframes patternFadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.pattern-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* 几何图形 */
+.geometric-shape {
+    position: absolute;
+    border: 2px solid var(--accent-gold);
+    background: rgba(212, 175, 55, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+.shape-1 {
+    width: 120px;
+    height: 120px;
+    top: 20%;
+    right: 30%;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    animation: rotate360 8s linear infinite, pulse 4s ease-in-out infinite;
+}
+
+.shape-2 {
+    width: 80px;
+    height: 80px;
+    top: 60%;
+    right: 10%;
+    border-radius: 50%;
+    animation: floatUpDown 6s ease-in-out infinite, glow 3s ease-in-out infinite alternate;
+}
+
+.shape-3 {
+    width: 100px;
+    height: 100px;
+    top: 10%;
+    right: 60%;
+    transform: rotate(45deg);
+    animation: rotateReverse 10s linear infinite, scale 5s ease-in-out infinite;
+}
+
+/* 连接线条 */
+.connecting-line {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    height: 1px;
+    animation: lineGlow 4s ease-in-out infinite;
+}
+
+.line-1 {
+    width: 150px;
+    top: 35%;
+    right: 25%;
+    transform: rotate(25deg);
+    animation-delay: 0s;
+}
+
+.line-2 {
+    width: 120px;
+    top: 55%;
+    right: 35%;
+    transform: rotate(-15deg);
+    animation-delay: 1s;
+}
+
+.line-3 {
+    width: 100px;
+    top: 75%;
+    right: 45%;
+    transform: rotate(45deg);
+    animation-delay: 2s;
+}
+
+/* 装饰圆点 */
+.decorative-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    box-shadow: 0 0 10px var(--accent-gold);
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.dot-1 {
+    top: 15%;
+    right: 20%;
+    animation-delay: 0s;
+}
+
+.dot-2 {
+    top: 45%;
+    right: 50%;
+    animation-delay: 0.5s;
+}
+
+.dot-3 {
+    top: 70%;
+    right: 25%;
+    animation-delay: 1s;
+}
+
+.dot-4 {
+    top: 85%;
+    right: 55%;
+    animation-delay: 1.5s;
+}
+
+/* 光晕效果 */
+.glow-effect {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+    animation: expandContract 8s ease-in-out infinite;
+}
+
+.glow-1 {
+    width: 200px;
+    height: 200px;
+    top: 20%;
+    right: 20%;
+    animation-delay: 0s;
+}
+
+.glow-2 {
+    width: 150px;
+    height: 150px;
+    top: 50%;
+    right: 40%;
+    animation-delay: 2s;
+}
+
+/* 动画定义 */
+@keyframes rotate360 {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rotateReverse {
+    from {
+        transform: rotate(45deg);
+    }
+    to {
+        transform: rotate(-315deg);
+    }
+}
+
+@keyframes floatUpDown {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+@keyframes scale {
+    0%, 100% {
+        transform: rotate(45deg) scale(1);
+    }
+    50% {
+        transform: rotate(45deg) scale(1.2);
+    }
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 10px var(--accent-gold);
+    }
+    to {
+        box-shadow: 0 0 25px var(--accent-gold), 0 0 35px rgba(212, 175, 55, 0.5);
+    }
+}
+
+@keyframes lineGlow {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scaleX(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scaleX(1.2);
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+@keyframes expandContract {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 0.1;
     }
 }
 
@@ -355,7 +603,89 @@ html {
 }
 
 /* 响应式设计 */
+@media (max-width: 1024px) {
+    .content-wrapper {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .welcome-text {
+        max-width: 100%;
+    }
+    
+    .decorative-pattern {
+        max-width: 400px;
+        height: 300px;
+        margin: 0 auto;
+    }
+}
+
 @media (max-width: 768px) {
+    .welcome-container {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .content-wrapper {
+        gap: 1.5rem;
+    }
+    
+    .decorative-pattern {
+        max-width: 300px;
+        height: 250px;
+    }
+    
+    .geometric-shape {
+        border-width: 1px;
+    }
+    
+    .shape-1 {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .shape-2 {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .shape-3 {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .connecting-line {
+        height: 0.5px;
+    }
+    
+    .line-1 {
+        width: 100px;
+    }
+    
+    .line-2 {
+        width: 80px;
+    }
+    
+    .line-3 {
+        width: 70px;
+    }
+    
+    .decorative-dot {
+        width: 6px;
+        height: 6px;
+    }
+    
+    .glow-1 {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .glow-2 {
+        width: 100px;
+        height: 100px;
+    }
+
     .timeline {
         padding-left: 40px;
     }
