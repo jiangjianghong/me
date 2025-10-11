@@ -833,6 +833,7 @@ html {
     width: 100%;
     padding: 100px 0 140px;
     position: relative;
+    overflow: visible; /* 允许卡片溢出显示 */
 }
 
 .projectSwiper .swiper-slide {
@@ -842,6 +843,22 @@ html {
     align-items: center;
     justify-content: center;
     transition: all 0.5s;
+    opacity: 0.3; /* 非活动卡片暗淡 */
+    filter: blur(3px); /* 非活动卡片模糊 */
+}
+
+/* 活动卡片清晰显示 */
+.projectSwiper .swiper-slide-active {
+    opacity: 1;
+    filter: blur(0);
+    z-index: 10;
+}
+
+/* 相邻卡片稍微清晰一些 */
+.projectSwiper .swiper-slide-prev,
+.projectSwiper .swiper-slide-next {
+    opacity: 0.5;
+    filter: blur(2px);
 }
 
 /* 项目卡片 - 银行卡风格 */
