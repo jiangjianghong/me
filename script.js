@@ -196,11 +196,13 @@ document.addEventListener('DOMContentLoaded', function() {
         if (isScrolling) return;
 
         const delta = e.deltaY;
+        const threshold = 30; // 降低触发阈值
         const page1 = document.getElementById('page1');
         const page2 = document.getElementById('page2');
 
         // 向下滚动
-        if (delta > 0 && currentPage === 1) {
+        if (delta > threshold && currentPage === 1) {
+            e.preventDefault();
             isScrolling = true;
             page2.scrollIntoView({ behavior: 'smooth' });
             currentPage = 2;
@@ -212,19 +214,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
             setTimeout(() => {
                 isScrolling = false;
-            }, 1000);
+            }, 800); // 缩短冷却时间
         }
         // 向上滚动
-        else if (delta < 0 && currentPage === 2) {
+        else if (delta < -threshold && currentPage === 2) {
+            e.preventDefault();
             isScrolling = true;
             page1.scrollIntoView({ behavior: 'smooth' });
             currentPage = 1;
 
             setTimeout(() => {
                 isScrolling = false;
-            }, 1000);
+            }, 800);
         }
-    }, { passive: true });
+    }, { passive: false }); // 改为 passive: false 以支持 preventDefault
 
     // 触发时间轴动画
     function activateTimelineAnimations() {
