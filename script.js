@@ -1,6 +1,53 @@
 // 页面加载完成后执行
 document.addEventListener('DOMContentLoaded', function() {
 
+    // =============== Swiper 3D卡片轮播初始化 ===============
+    const projectSwiper = new Swiper('.projectSwiper', {
+        effect: 'coverflow',
+        grabCursor: true,
+        centeredSlides: true,
+        slidesPerView: 'auto',
+        coverflowEffect: {
+            rotate: 20,
+            stretch: 0,
+            depth: 300,
+            modifier: 1,
+            slideShadows: true,
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+        loop: true,
+        speed: 800,
+    });
+
+    // 添加卡片3D鼠标跟随效果
+    const projectCards = document.querySelectorAll('.project-card');
+    projectCards.forEach(card => {
+        card.addEventListener('mousemove', function(e) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = (y - centerY) / 10;
+            const rotateY = (centerX - x) / 10;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+
+        card.addEventListener('mouseleave', function() {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+        });
+    });
+
     // =============== 流星动画系统 ===============
     const meteorContainer = document.getElementById('meteorContainer');
     const welcomeText = document.querySelector('.welcome-text');
@@ -189,45 +236,58 @@ document.addEventListener('DOMContentLoaded', function() {
     // 滚动监听，实现页面切换效果
     let isScrolling = false;
     let currentPage = 1;
-    const totalPages = 2;
+    const totalPages = 4;
 
     // 监听滚轮事件
     window.addEventListener('wheel', function(e) {
         if (isScrolling) return;
 
         const delta = e.deltaY;
-        const threshold = 30; // 降低触发阈值
-        const page1 = document.getElementById('page1');
-        const page2 = document.getElementById('page2');
+        const threshold = 30;
 
         // 向下滚动
-        if (delta > threshold && currentPage === 1) {
+        if (delta > threshold && currentPage < totalPages) {
             e.preventDefault();
             isScrolling = true;
-            page2.scrollIntoView({ behavior: 'smooth' });
-            currentPage = 2;
+            currentPage++;
 
-            // 触发第二页动画
+            const targetPage = document.getElementById(`page${currentPage}`);
+            targetPage.scrollIntoView({ behavior: 'smooth' });
+
+            // 触发目标页面动画
             setTimeout(() => {
-                activateTimelineAnimations();
+                activatePageAnimations(currentPage);
             }, 300);
-
-            setTimeout(() => {
-                isScrolling = false;
-            }, 800); // 缩短冷却时间
-        }
-        // 向上滚动
-        else if (delta < -threshold && currentPage === 2) {
-            e.preventDefault();
-            isScrolling = true;
-            page1.scrollIntoView({ behavior: 'smooth' });
-            currentPage = 1;
 
             setTimeout(() => {
                 isScrolling = false;
             }, 800);
         }
-    }, { passive: false }); // 改为 passive: false 以支持 preventDefault
+        // 向上滚动
+        else if (delta < -threshold && currentPage > 1) {
+            e.preventDefault();
+            isScrolling = true;
+            currentPage--;
+
+            const targetPage = document.getElementById(`page${currentPage}`);
+            targetPage.scrollIntoView({ behavior: 'smooth' });
+
+            setTimeout(() => {
+                isScrolling = false;
+            }, 800);
+        }
+    }, { passive: false });
+
+    // 触发页面动画
+    function activatePageAnimations(pageNum) {
+        if (pageNum === 2) {
+            activateTimelineAnimations();
+        } else if (pageNum === 3) {
+            activateProjectsAnimations();
+        } else if (pageNum === 4) {
+            activateContactAnimations();
+        }
+    }
 
     // 触发时间轴动画
     function activateTimelineAnimations() {
@@ -243,6 +303,18 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // 触发项目页动画
+    function activateProjectsAnimations() {
+        const projectsContainer = document.querySelector('.projects-container');
+        projectsContainer.classList.add('active');
+    }
+
+    // 触发联系页动画
+    function activateContactAnimations() {
+        const contactContainer = document.querySelector('.contact-container');
+        contactContainer.classList.add('active');
+    }
+
     // 交叉观察器，用于检测元素是否进入视口
     const observerOptions = {
         threshold: 0.3,
@@ -254,14 +326,19 @@ document.addEventListener('DOMContentLoaded', function() {
             if (entry.isIntersecting) {
                 if (entry.target.id === 'page2') {
                     activateTimelineAnimations();
+                } else if (entry.target.id === 'page3') {
+                    activateProjectsAnimations();
+                } else if (entry.target.id === 'page4') {
+                    activateContactAnimations();
                 }
             }
         });
     }, observerOptions);
 
-    // 观察第二页
-    const page2 = document.getElementById('page2');
-    observer.observe(page2);
+    // 观察所有页面
+    observer.observe(document.getElementById('page2'));
+    observer.observe(document.getElementById('page3'));
+    observer.observe(document.getElementById('page4'));
 
     // 为时间轴项添加鼠标跟随效果
     const timelineItems = document.querySelectorAll('.timeline-content');
@@ -297,14 +374,15 @@ document.addEventListener('DOMContentLoaded', function() {
         if (isScrolling) return;
 
         // 向下箭头或空格键
-        if ((e.key === 'ArrowDown' || e.key === ' ') && currentPage === 1) {
+        if ((e.key === 'ArrowDown' || e.key === ' ') && currentPage < totalPages) {
             e.preventDefault();
-            document.getElementById('page2').scrollIntoView({ behavior: 'smooth' });
-            currentPage = 2;
+            currentPage++;
+            const targetPage = document.getElementById(`page${currentPage}`);
+            targetPage.scrollIntoView({ behavior: 'smooth' });
             isScrolling = true;
 
             setTimeout(() => {
-                activateTimelineAnimations();
+                activatePageAnimations(currentPage);
             }, 300);
 
             setTimeout(() => {
@@ -312,10 +390,11 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 1000);
         }
         // 向上箭头
-        else if (e.key === 'ArrowUp' && currentPage === 2) {
+        else if (e.key === 'ArrowUp' && currentPage > 1) {
             e.preventDefault();
-            document.getElementById('page1').scrollIntoView({ behavior: 'smooth' });
-            currentPage = 1;
+            currentPage--;
+            const targetPage = document.getElementById(`page${currentPage}`);
+            targetPage.scrollIntoView({ behavior: 'smooth' });
             isScrolling = true;
 
             setTimeout(() => {
@@ -339,13 +418,14 @@ document.addEventListener('DOMContentLoaded', function() {
         const deltaY = touchStartY - touchEndY;
 
         // 向上滑动（向下翻页）
-        if (deltaY > 50 && currentPage === 1) {
-            document.getElementById('page2').scrollIntoView({ behavior: 'smooth' });
-            currentPage = 2;
+        if (deltaY > 50 && currentPage < totalPages) {
+            currentPage++;
+            const targetPage = document.getElementById(`page${currentPage}`);
+            targetPage.scrollIntoView({ behavior: 'smooth' });
             isScrolling = true;
 
             setTimeout(() => {
-                activateTimelineAnimations();
+                activatePageAnimations(currentPage);
             }, 300);
 
             setTimeout(() => {
@@ -353,9 +433,10 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 1000);
         }
         // 向下滑动（向上翻页）
-        else if (deltaY < -50 && currentPage === 2) {
-            document.getElementById('page1').scrollIntoView({ behavior: 'smooth' });
-            currentPage = 1;
+        else if (deltaY < -50 && currentPage > 1) {
+            currentPage--;
+            const targetPage = document.getElementById(`page${currentPage}`);
+            targetPage.scrollIntoView({ behavior: 'smooth' });
             isScrolling = true;
 
             setTimeout(() => {
