@@ -2,6 +2,8 @@
 document.addEventListener('DOMContentLoaded', function() {
 
     // =============== Swiper 3D卡片轮播初始化 ===============
+    let hasAutoPlayed = false; // 标记是否已经自动播放过
+
     const projectSwiper = new Swiper('.projectSwiper', {
         effect: 'coverflow',
         grabCursor: true,
@@ -24,6 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         loop: true,
         speed: 800,
+        autoplay: false, // 初始不自动播放
     });
 
     // 添加卡片3D鼠标跟随效果
@@ -307,6 +310,26 @@ document.addEventListener('DOMContentLoaded', function() {
     function activateProjectsAnimations() {
         const projectsContainer = document.querySelector('.projects-container');
         projectsContainer.classList.add('active');
+
+        // 首次进入时自动轮转提示
+        if (!hasAutoPlayed) {
+            hasAutoPlayed = true;
+
+            // 延迟800ms后开始自动轮转
+            setTimeout(() => {
+                let autoPlayCount = 0;
+                const maxAutoPlay = 3; // 自动播放3次
+
+                const autoPlayInterval = setInterval(() => {
+                    projectSwiper.slideNext();
+                    autoPlayCount++;
+
+                    if (autoPlayCount >= maxAutoPlay) {
+                        clearInterval(autoPlayInterval);
+                    }
+                }, 100); // 每0.5秒切换一次
+            }, 100);
+        }
     }
 
     // 触发联系页动画
